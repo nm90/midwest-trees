@@ -1,0 +1,10 @@
+{
+  "name": "midwest-trees",
+  "private": true,
+  "type": "module",
+  "description": "Static study app for learning to identify the trees of the Midwest.",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "validate": "node scripts/validate-data.mjs"
+  }
+}
