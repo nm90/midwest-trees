@@ -1279,3 +1279,91 @@ legend {
     font-size: 1.3rem;
   }
 }
+
+/* ───────────── Uses ───────────── */
+.uses h2 {
+  margin-bottom: 10px;
+}
+.use-grid {
+  display: grid;
+  gap: 12px;
+}
+.use-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-2);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+}
+.use-block.use-edible {
+  border-left-color: var(--sun);
+}
+.use-block.use-medicinal {
+  border-left-color: var(--ok);
+}
+.use-block.use-practical {
+  border-left-color: var(--muted);
+}
+.use-block h3 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+.use-block ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.use-block li {
+  margin-bottom: 4px;
+}
+.use-block li:last-child {
+  margin-bottom: 0;
+}
+.use-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 10px 0 0;
+}
+.caution {
+  background: var(--sun-soft);
+  border-left: 4px solid var(--sun);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin: 0 0 12px;
+}
+.caution.small {
+  font-size: 0.88rem;
+  padding: 8px 12px;
+  margin: 8px 0;
+}
+.use-icons {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 2px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.use-icon {
+  cursor: default;
+}
+.uses-compact {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  font-size: 0.92rem;
+  text-align: left;
+}
+.uses-compact li {
+  margin-bottom: 4px;
+}
+.use-clue {
+  text-align: left;
+  margin: 0 0 14px;
+}
+.use-clue .eyebrow {
+  display: block;
+  margin-bottom: 4px;
+}
+.fc-clue .use-clue,
+.q-clue .use-clue {
+  font-size: 1.05rem;
+}

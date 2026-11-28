@@ -1,5 +1,5 @@
 // Sanity-checks js/data.js. Run with: node scripts/validate-data.mjs
-import { SPECIES, CATEGORIES, HABITATS } from "../js/data.js";
+import { SPECIES, CATEGORIES, HABITATS, USES } from "../js/data.js";
 
 const errors = [];
 const ids = new Set();
@@ -22,6 +22,16 @@ for (const [i, s] of SPECIES.entries()) {
   if (!Array.isArray(s.habitats) || !s.habitats.length) errors.push(`${where}: needs at least one habitat`);
   for (const h of s.habitats || []) if (!HABITATS[h]) errors.push(`${where}: unknown habitat "${h}"`);
   if (!Array.isArray(s.facts) || !s.facts.length) errors.push(`${where}: needs at least one fact`);
+  if (!s.uses || typeof s.uses !== "object") errors.push(`${where}: missing "uses"`);
+  else {
+    for (const [k, v] of Object.entries(s.uses)) {
+      if (!USES[k]) errors.push(`${where}: unknown use "${k}"`);
+      if (!Array.isArray(v) || !v.length || v.some((x) => typeof x !== "string" || !x.trim()))
+        errors.push(`${where}: uses.${k} must be a non-empty array of strings`);
+    }
+    if (!Object.keys(s.uses).length) errors.push(`${where}: needs at least one kind of use`);
+  }
+  if ("caution" in s && (typeof s.caution !== "string" || !s.caution.trim())) errors.push(`${where}: caution must be a non-empty string`);
 }
 
 for (const key of Object.keys(CATEGORIES)) {
@@ -33,4 +43,5 @@ if (errors.length) {
   console.error(`✗ ${errors.length} problem(s) in species data:\n  ` + errors.join("\n  "));
   process.exit(1);
 }
-console.log(`✓ ${SPECIES.length} species across ${Object.keys(CATEGORIES).length} categories look good.`);
+const useCounts = Object.keys(USES).map((k) => `${SPECIES.filter((s) => s.uses?.[k]).length} ${k}`).join(", ");
+console.log(`✓ ${SPECIES.length} species across ${Object.keys(CATEGORIES).length} categories look good (uses: ${useCounts}).`);

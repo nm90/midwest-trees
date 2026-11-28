@@ -1,12 +1,13 @@
 # 🌳 Midwest Trees
 
-A static, dependency-free study app (plain HTML, CSS and JavaScript) for learning to identify the trees of the US Midwest: oaks, maples and buckeyes, walnuts and hickories, northwoods conifers, flowering and fruit trees, riverbank giants, and the invasive species worth knowing on sight.
+A static, dependency-free study app (plain HTML, CSS and JavaScript) for learning to identify the trees of the US Midwest — and what each one is good for: edible nuts, fruit and syrup, traditional medicine, and wood, craft and practical uses, along with the toxic parts and look-alikes to watch out for.
 
 ## Features
 
-- **Field guide**: 66 species. Search them and filter by group, habitat or how well you know them. Each species page has field-ID tips (leaves, bark, buds, fruit), facts, other common names, a photo gallery and links to Wikipedia and iNaturalist. State trees of Midwest states are noted.
-- **Flashcards**: spaced repetition with a 5-box Leitner system. The front of a card can be a photo, a field description, or the tree's name. Cards that are due come first, then new ones.
-- **Quiz**: three modes (photo → name, name → photo, description → name), with streaks and scores. Wrong answers can be sent straight to a flashcard session.
+- **Field guide**: 66 species. Search names or uses (try “syrup”, “dye” or “cough”) and filter by group, habitat, use or how well you know them. Each species page has field-ID tips (leaves, bark, buds, fruit), a **Uses** section, cautions, facts, other common names, a photo gallery and links to Wikipedia and iNaturalist.
+- **Uses**: every tree has notes under 🍽️ food & drink, 🌿 traditional medicine and/or 🛠️ wood, craft & practical uses, plus a ⚠️ caution where parts are toxic or a dangerous look-alike exists.
+- **Flashcards**: spaced repetition with a 5-box Leitner system. The front of a card can be a photo, a field description, a use (“which tree is good for this?”) or the tree's name; the back shows ID tips and uses. Decks can be built from a group or a use (e.g. only edible trees). Cards that are due come first, then new ones.
+- **Quiz**: four modes (photo → name, name → photo, description → name, use → name), with streaks and scores. Wrong answers can be sent straight to a flashcard session.
 - **Progress**: saved in `localStorage`, so it needs no account or backend.
 - Keyboard shortcuts, light/dark theme, mobile layout. The description quiz still works when photos can't load.
 
@@ -49,7 +50,7 @@ scripts/validate-data.mjs  data checks (run in CI)
 
 ### Adding a tree
 
-Add an entry to `SPECIES` in `js/data.js`. Use the scientific name as `sci`; photos are looked up by it. If the Wikipedia article title is different, set `wiki`. Each group needs at least 4 species so quizzes have good wrong answers. Then run the validator.
+Add an entry to `SPECIES` in `js/data.js`. Use the scientific name as `sci`; photos are looked up by it. Give it a `uses` object with at least one of `edible`, `medicinal` or `practical` (arrays of short notes), and a `caution` if any part is toxic or easily confused with something dangerous. Keep medicinal notes to traditional or studied uses — no doses or recommendations. If the Wikipedia article title is different, set `wiki`. Each group needs at least 4 species so quizzes have good wrong answers. Then run the validator.
 
 ## Deployment (GitHub Pages)
 
@@ -65,4 +66,4 @@ The site will be served at `https://<owner>.github.io/<repo>/`. All paths are re
 
 ## Disclaimer
 
-The field notes are for learning. Never eat wild fruit or nuts on the strength of an app: buckeye nuts, raw Kentucky coffeetree seeds and wilted black cherry leaves are all poisonous.
+The field notes are for learning, not advice. Never eat, drink or treat yourself with a wild plant on the strength of an app: buckeye nuts, raw Kentucky coffeetree seeds and black cherry pits are all poisonous, and several "medicinal" trees contain compounds that are harmful in quantity or interact with medicines. Check with a doctor before using any plant medicinally.

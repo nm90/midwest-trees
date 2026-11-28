@@ -10,7 +10,11 @@
 //   habitats  habitat keys (see HABITATS)
 //   origin    "native" | "introduced" (native to the Midwest or not)
 //   idTips    what to look for to recognise it in the field
-//   facts     short "did you know" notes
+//   facts     short "did you know" notes (not uses — those go in `uses`)
+//   uses      { edible?, medicinal?, practical? }: arrays of short notes; at
+//             least one kind. Medicinal notes describe traditional or studied
+//             uses, never dosing advice.
+//   caution   optional safety note: toxic parts, look-alikes, interactions
 //   wiki      optional Wikipedia article title when it differs from `sci`
 
 export const CATEGORIES = {
@@ -21,6 +25,12 @@ export const CATEGORIES = {
   flowering: { label: "Flowering & Fruit Trees", emoji: "🌸" },
   broadleaf: { label: "Other Broadleaf Trees", emoji: "🌳" },
   nonnative: { label: "Non-native & Invasive", emoji: "⚠️" },
+};
+
+export const USES = {
+  edible: { label: "Edible", emoji: "🍽️", heading: "Food & drink" },
+  medicinal: { label: "Medicinal", emoji: "🌿", heading: "Traditional medicine" },
+  practical: { label: "Practical", emoji: "🛠️", heading: "Wood, craft & practical uses" },
 };
 
 export const HABITATS = {
@@ -47,8 +57,22 @@ export const SPECIES = [
       "Leaves with 7–9 rounded, finger-like lobes and no bristle tips, pale underneath. Light ash-grey bark breaking into loose, scaly vertical plates. Acorns sit in a shallow, warty cup and ripen in a single year.",
     facts: [
       "The state tree of Illinois, chosen by a vote of schoolchildren.",
-      "Its wood's pores are plugged with tyloses, making it watertight — the classic wood for whiskey and wine barrels.",
+      "Its wood's pores are plugged with tyloses, which is what makes it watertight.",
     ],
+    uses: {
+      edible: [
+        "The acorns are among the least bitter of any oak. Shelled, soaked in changes of water to leach out tannins, then dried, they grind into a sweet, nutty flour or can be roasted whole.",
+      ],
+      medicinal: [
+        "The tannin-rich inner bark was boiled into an astringent wash for cuts, sores and sore throats, and taken for diarrhea, by Native peoples and settlers alike.",
+      ],
+      practical: [
+        "Tight-grained, watertight wood for whiskey and wine barrels, timber framing, flooring and boats.",
+        "Split into thin splints for baskets and chair seats.",
+      ],
+    },
+    caution:
+      "Raw acorns are high in tannins and can upset the stomach and kidneys; always leach them first.",
   },
   {
     id: "bur-oak",
@@ -66,6 +90,20 @@ export const SPECIES = [
       "It has the largest acorns of any native North American oak.",
       "Iowa's state tree is simply “the oak” — and the bur oak is the one most often pictured.",
     ],
+    uses: {
+      edible: [
+        "The huge acorns are relatively low in tannin. Leached and roasted, or ground into meal, they were a staple for Native peoples of the prairie edge.",
+      ],
+      medicinal: [
+        "Like other oaks, its bark was used as an astringent wash for wounds and skin sores.",
+      ],
+      practical: [
+        "Heavy, rot-resistant wood for fence posts, barrels, railroad ties and beams; also a long-burning firewood.",
+        "A tough, drought-tolerant shade tree that lives for centuries.",
+      ],
+    },
+    caution:
+      "Leach acorns before eating; raw ones are bitter and hard on the stomach.",
   },
   {
     id: "northern-red-oak",
@@ -82,6 +120,20 @@ export const SPECIES = [
       "Like all red oaks, its acorns take two years to ripen.",
       "Red oak wood is so porous you can blow bubbles through the end grain of a short piece.",
     ],
+    uses: {
+      edible: [
+        "The acorns are very bitter. They need long leaching (several days of water changes, or a cold-water soak in a mesh bag in a stream) before they make a usable flour.",
+      ],
+      medicinal: [
+        "The astringent bark was brewed into a gargle for sore throats and a wash for skin irritations.",
+      ],
+      practical: [
+        "One of the most used woods for flooring, cabinets and furniture, and an excellent firewood.",
+        "Its open pores make it useless for liquid-tight barrels — unlike white oak.",
+      ],
+    },
+    caution:
+      "Leach acorns well; raw red-oak acorns are especially high in tannins.",
   },
   {
     id: "black-oak",
@@ -95,9 +147,23 @@ export const SPECIES = [
     idTips:
       "Glossy, dark green, bristle-tipped leaves that vary a lot in lobing, often rusty-fuzzy beneath. Fuzzy, grey, angled buds. Dark, blocky bark; nick it and the inner bark is bright yellow-orange.",
     facts: [
-      "The yellow inner bark was the source of quercitron, a yellow dye.",
+      "It hybridises readily with other red oaks, which can make some trees hard to pin down.",
       "Thrives on dry, sandy soils — it dominates the black oak savannas of the Indiana Dunes.",
     ],
+    uses: {
+      edible: [
+        "Bitter acorns, edible only after thorough leaching; most often left for deer, turkeys and blue jays.",
+      ],
+      medicinal: [
+        "The astringent inner bark was used as a wash for sores and a gargle for sore mouths.",
+      ],
+      practical: [
+        "The yellow inner bark yields quercitron, a yellow dye, and tannin for tanning leather.",
+        "Good firewood and lower-grade lumber.",
+      ],
+    },
+    caution:
+      "Leach acorns before eating.",
   },
   {
     id: "pin-oak",
@@ -114,6 +180,17 @@ export const SPECIES = [
       "Native to wet, poorly drained flats, yet it's one of the most planted street oaks.",
       "In alkaline soils its leaves turn yellow (iron chlorosis), and it often holds dead brown leaves through winter.",
     ],
+    uses: {
+      edible: [
+        "Small, bitter acorns — edible after leaching, but mostly a key food for wood ducks and other waterfowl.",
+      ],
+      practical: [
+        "A fast-growing shade and street tree for wet sites.",
+        "Knotty wood (from all those pin-like twigs) is used for rough lumber and firewood.",
+      ],
+    },
+    caution:
+      "Leach acorns before eating.",
   },
   {
     id: "swamp-white-oak",
@@ -130,6 +207,17 @@ export const SPECIES = [
       "The species name bicolor refers to the two-toned leaves.",
       "It tolerates both flooding and compacted city soil, so it's a favourite street and park tree.",
     ],
+    uses: {
+      edible: [
+        "Its white-oak-group acorns are fairly sweet; leach briefly, then roast or grind into flour.",
+      ],
+      practical: [
+        "Heavy, strong wood sold as “white oak” for furniture, flooring, barrels and boatbuilding.",
+        "A flood- and compaction-tolerant tree for rain gardens and city streets.",
+      ],
+    },
+    caution:
+      "Leach acorns before eating.",
   },
   {
     id: "chinkapin-oak",
@@ -144,8 +232,19 @@ export const SPECIES = [
       "Unlobed leaves with coarse, regular, sharp-pointed teeth, like a chestnut leaf. Light grey, flaky bark. Small acorns with a thin cup.",
     facts: [
       "Favours limestone bluffs and alkaline soils.",
-      "Its small acorns are among the sweetest of any oak, so deer, turkeys and squirrels go for them first.",
+      "Deer, turkeys and squirrels seek out its acorns before those of most other oaks.",
     ],
+    uses: {
+      edible: [
+        "Some of the sweetest acorns of any oak; from good trees they can be roasted and eaten with little or no leaching.",
+      ],
+      practical: [
+        "Durable wood for fence posts, railroad ties and fuel; sold as white oak lumber.",
+        "A drought-tolerant shade tree for alkaline soils.",
+      ],
+    },
+    caution:
+      "Taste-test first: if an acorn is bitter, leach it.",
   },
   {
     id: "shingle-oak",
@@ -159,9 +258,20 @@ export const SPECIES = [
     idTips:
       "Doesn't look like an oak: leaves are long, narrow and smooth-edged with no lobes, glossy above and downy below, ending in a single bristle tip. Bears acorns and often holds brown leaves into winter.",
     facts: [
-      "Settlers split its wood into roof shingles; imbricaria means “overlapping like tiles”.",
+      "Imbricaria means “overlapping like tiles”, after the shingles made from it.",
       "Easily mistaken for a willow or laurel until you spot the acorns.",
     ],
+    uses: {
+      edible: [
+        "Bitter acorns that need leaching; mostly eaten by wildlife.",
+      ],
+      practical: [
+        "Settlers split the straight-grained wood into roof shingles and clapboards.",
+        "Tolerates shearing, so it makes a tall hedge or windbreak.",
+      ],
+    },
+    caution:
+      "Leach acorns before eating.",
   },
 
   // ───────────── Maples & buckeyes ─────────────
@@ -178,8 +288,21 @@ export const SPECIES = [
       "Opposite leaves with 5 lobes separated by rounded, U-shaped sinuses and only a few large, blunt-pointed teeth. Sharp, brown, pointed buds. Paired seeds with U-shaped wings. Grey bark becomes rugged and plated with age. Brilliant orange-red fall colour.",
     facts: [
       "The state tree of Wisconsin.",
-      "It takes about 40 gallons of sap to boil down 1 gallon of maple syrup.",
+      "Its fall colour comes from pigments the tree unmasks — and makes — as chlorophyll breaks down.",
     ],
+    uses: {
+      edible: [
+        "Sap tapped in late winter boils down to maple syrup and maple sugar (about 40:1).",
+        "Fresh sap is a lightly sweet, refreshing drink, and the young winged seeds can be boiled or roasted.",
+      ],
+      medicinal: [
+        "Some Native peoples drank inner-bark tea for coughs, and used maple sugar as a base for other medicines.",
+      ],
+      practical: [
+        "Hard maple is the wood of basketball courts, bowling alleys, butcher blocks and baseball bats.",
+        "One of the best firewoods of the northern forest.",
+      ],
+    },
   },
   {
     id: "red-maple",
@@ -196,6 +319,20 @@ export const SPECIES = [
       "One of the most widespread trees in eastern North America, from swamps to dry ridges.",
       "Its red flowers open in very early spring, weeks before the leaves.",
     ],
+    uses: {
+      edible: [
+        "Can be tapped for syrup, though its sap is less sweet and the season ends early because it buds out sooner.",
+      ],
+      medicinal: [
+        "Cherokee and other peoples used inner-bark tea as an eyewash and for coughs.",
+      ],
+      practical: [
+        "“Soft maple” lumber for furniture, pallets and turning.",
+        "Boiled bark with iron gives a dark purple-black dye and ink.",
+      ],
+    },
+    caution:
+      "Wilted or dried red maple leaves are highly toxic to horses; keep fallen branches out of pastures.",
   },
   {
     id: "silver-maple",
@@ -212,6 +349,17 @@ export const SPECIES = [
       "Fast-growing but weak-wooded; it was planted widely to replace elms lost to Dutch elm disease.",
       "A dominant tree of Midwest river floodplains.",
     ],
+    uses: {
+      edible: [
+        "Can be tapped for syrup (less sugary than sugar maple).",
+        "Its large seeds, shelled while young and green, can be boiled or roasted.",
+      ],
+      practical: [
+        "Fast shade; soft wood for crates, pallets and pulp.",
+      ],
+    },
+    caution:
+      "Wilted leaves can poison horses, and its brittle limbs break in storms — keep it away from houses.",
   },
   {
     id: "boxelder",
@@ -228,6 +376,15 @@ export const SPECIES = [
       "The only native North American maple with compound leaves.",
       "Boxelder bugs feed on its seeds and gather on sunny walls in fall.",
     ],
+    uses: {
+      edible: [
+        "Dakota and other Plains peoples boiled boxelder sap into sugar; it makes a respectable syrup.",
+      ],
+      practical: [
+        "Burls and red-streaked “flame boxelder” wood are prized by woodturners.",
+        "A fast windbreak on harsh Plains sites.",
+      ],
+    },
   },
   {
     id: "ohio-buckeye",
@@ -242,8 +399,19 @@ export const SPECIES = [
       "Opposite, palmately compound leaves with 5 leaflets radiating like fingers. Spiny, leathery husk holding one or two shiny brown nuts with a pale “eye”. Crushed twigs and leaves smell unpleasant. One of the first trees to leaf out in spring.",
     facts: [
       "The state tree of Ohio — hence the Ohio State Buckeyes.",
-      "The nuts are poisonous to people and livestock, though squirrels eat them.",
+      "Squirrels can eat the nuts that are poisonous to people and livestock.",
     ],
+    uses: {
+      medicinal: [
+        "Folk tradition says a buckeye carried in your pocket wards off rheumatism. Its European cousin, horse chestnut, gives aescin, a processed extract used for vein problems — not something to make at home.",
+      ],
+      practical: [
+        "Crushed nuts were once thrown into pools to stun fish (now illegal).",
+        "Light, soft, non-splitting wood for carving, troughs and early artificial limbs.",
+      ],
+    },
+    caution:
+      "Nuts, leaves, bark and sprouts are poisonous. Some Native peoples leached and roasted the nuts in hard times, but it isn't safe to try.",
   },
   {
     id: "yellow-buckeye",
@@ -260,6 +428,16 @@ export const SPECIES = [
       "The largest of the buckeyes; in the Midwest it reaches only the southern edges of Ohio, Indiana and Illinois.",
       "Despite the name “sweet buckeye”, its nuts are toxic.",
     ],
+    uses: {
+      medicinal: [
+        "Like Ohio buckeye, carried as a lucky charm against rheumatism in Appalachian folk tradition.",
+      ],
+      practical: [
+        "Soft, light wood for carving, crates and pulp.",
+      ],
+    },
+    caution:
+      "Despite the name “sweet buckeye”, the nuts and young shoots are poisonous.",
   },
 
   // ───────────── Walnuts, hickories & beech ─────────────
@@ -276,8 +454,23 @@ export const SPECIES = [
       "Alternate, pinnate leaves with 15–23 leaflets; the end leaflet is often missing. Round green husks the size of a tennis ball that stain hands dark brown. Dark bark with a diamond pattern of ridges. Split a twig to see chambered pith.",
     facts: [
       "Its roots release juglone, which stunts tomatoes and many other plants growing beneath it.",
-      "Its dark heartwood is among the most valuable hardwoods in North America, prized for furniture and gunstocks.",
+      "Squirrels bury far more walnuts than they find, planting new trees.",
     ],
+    uses: {
+      edible: [
+        "Rich, strongly flavoured nuts: hull them, let them cure a few weeks, then crack (it takes a hammer or vise). Classic in black walnut ice cream, cookies and fudge.",
+        "The sap can be tapped for a buttery syrup.",
+      ],
+      medicinal: [
+        "Green hull preparations are a traditional remedy for ringworm and other skin fungi, and for intestinal worms.",
+      ],
+      practical: [
+        "Hulls make a dark brown dye, ink and wood stain.",
+        "Crushed shells are an industrial blasting grit; the dark heartwood is a premium furniture and gunstock wood.",
+      ],
+    },
+    caution:
+      "Hulls stain skin for weeks — wear gloves. Moldy hulls are toxic to dogs, and walnut shavings used as bedding can lame horses.",
   },
   {
     id: "butternut",
@@ -292,8 +485,23 @@ export const SPECIES = [
       "Like black walnut but with 11–17 leaflets and the end leaflet present. Oblong, sticky, lemon-shaped nuts. Lighter grey bark with flat-topped ridges. Leaf scars look like a monkey face with a fuzzy “eyebrow” above.",
     facts: [
       "Butternut canker, a fungal disease, has killed most butternuts; it is now rare across much of the Midwest.",
-      "The husks give a brown dye; homespun dyed with it gave Confederate soldiers the nickname “butternuts”.",
+      "Homespun cloth dyed with its husks gave Confederate soldiers the nickname “butternuts”.",
     ],
+    uses: {
+      edible: [
+        "Oily, sweet, mild nuts — many people rank them the best-tasting native nut.",
+        "Immature green nuts were pickled whole, and the sap makes syrup.",
+      ],
+      medicinal: [
+        "The inner bark was a well-known 19th-century laxative, listed in the US Pharmacopoeia.",
+      ],
+      practical: [
+        "Husks give a yellow-brown dye.",
+        "Soft, satiny wood (“white walnut”) is a carver's favourite, used for altars and furniture.",
+      ],
+    },
+    caution:
+      "If you find a healthy butternut, leave it standing and report it — survivors may carry resistance to butternut canker.",
   },
   {
     id: "shagbark-hickory",
@@ -307,9 +515,19 @@ export const SPECIES = [
     idTips:
       "Unmistakable bark that peels in long, loose strips curling out at the ends. Pinnate leaves usually with 5 leaflets, the top three much larger. Large, scaly terminal bud. Nut in a thick husk that splits into four.",
     facts: [
-      "The nuts are sweet and were a staple food for Native peoples.",
-      "Its wood is used for tool handles and to smoke meats.",
+      "The shaggy bark shelters roosting bats, including the endangered Indiana bat.",
     ],
+    uses: {
+      edible: [
+        "Sweet, rich nuts; worth the work of cracking.",
+        "Toasted bark simmered in water and sugar makes smoky shagbark hickory syrup.",
+        "Native peoples pounded the nuts and boiled them into an oily “hickory milk” — powcohicora, the origin of the word “hickory”.",
+      ],
+      practical: [
+        "The classic wood for axe and hammer handles, bows and smoking meat.",
+        "One of the hottest-burning firewoods.",
+      ],
+    },
   },
   {
     id: "bitternut-hickory",
@@ -323,9 +541,17 @@ export const SPECIES = [
     idTips:
       "Bright sulfur-yellow, flattened buds — the easiest clue in winter. Pinnate leaves with 7–11 slender leaflets. Tight grey bark with shallow, net-like ridges. Thin husk with four ridges on its upper half.",
     facts: [
-      "Its nuts are too bitter for people, and even squirrels eat them last.",
+      "Even squirrels leave its nuts until last.",
       "Often called the fastest-growing hickory.",
     ],
+    uses: {
+      practical: [
+        "Settlers pressed the bitter nuts for lamp oil.",
+        "Wood for tool handles, smoking meat and firewood.",
+      ],
+    },
+    caution:
+      "The nuts are intensely bitter and not worth eating.",
   },
   {
     id: "pignut-hickory",
@@ -340,8 +566,16 @@ export const SPECIES = [
       "Pinnate leaves usually with 5 smooth leaflets. Pear- or fig-shaped nuts in a thin husk that only partly splits. Tight grey bark in a diamond pattern of interlacing ridges. Small buds.",
     facts: [
       "Named because settlers' free-roaming pigs fattened on its nuts.",
-      "Its tough, shock-resistant wood was used for wagon wheels and axe handles.",
     ],
+    uses: {
+      edible: [
+        "Nut quality varies from tree to tree — some sweet, some bitter; small and thick-shelled.",
+      ],
+      practical: [
+        "Tough, shock-resistant wood for axe handles, wagon wheels and smoking meat.",
+        "Excellent firewood.",
+      ],
+    },
   },
   {
     id: "pecan",
@@ -358,6 +592,15 @@ export const SPECIES = [
       "The species name refers to Illinois: French traders bought “Illinois nuts” along the Mississippi.",
       "The largest of all the hickories; native north to Iowa, Illinois and Indiana.",
     ],
+    uses: {
+      edible: [
+        "The same nut as in pies and pralines. Wild Midwest trees bear smaller nuts than orchard varieties, but many people find them more flavourful.",
+      ],
+      practical: [
+        "Strong wood for flooring and furniture, and a favourite for smoking meat.",
+        "A long-lived shade tree for bottomland sites.",
+      ],
+    },
   },
   {
     id: "american-beech",
@@ -374,6 +617,17 @@ export const SPECIES = [
       "Initials carved in its smooth bark can stay legible for decades.",
       "Beech leaf disease, caused by a tiny nematode, has spread from Ohio into Michigan and beyond.",
     ],
+    uses: {
+      edible: [
+        "Small, triangular beechnuts are sweet and oily: eat them raw in small amounts, or roast them. Roasted, they were a coffee substitute.",
+      ],
+      practical: [
+        "Dense wood for tool handles, flooring, clothespins and bentwood chairs.",
+        "Beechwood chips are used to age and smoke foods.",
+      ],
+    },
+    caution:
+      "Large amounts of raw beechnuts can cause stomach upset; roasting helps.",
   },
 
   // ───────────── Conifers ─────────────
@@ -391,8 +645,22 @@ export const SPECIES = [
     facts: [
       "The state tree of Michigan.",
       "Michigan and Wisconsin white pine helped rebuild Chicago after the Great Fire of 1871.",
-      "The tallest tree of the northern forests.",
     ],
+    uses: {
+      edible: [
+        "Needles steeped in hot (not boiling) water make a lemony tea rich in vitamin C.",
+        "The inner bark (cambium) was a famine food, eaten fresh or dried into flour.",
+      ],
+      medicinal: [
+        "White pine bark was a main ingredient of 19th-century cough syrups, and the pitch was a salve for cuts and sores.",
+      ],
+      practical: [
+        "Light, straight, easy-to-work lumber for houses, trim and furniture; once reserved for Royal Navy masts.",
+        "Pitch makes a waterproof glue and sealant.",
+      ],
+    },
+    caution:
+      "Avoid pine-needle tea in pregnancy; never use yew, which looks needle-like but is deadly.",
   },
   {
     id: "red-pine",
@@ -409,6 +677,19 @@ export const SPECIES = [
       "The state tree of Minnesota, where it's still widely called Norway pine.",
       "Planted in straight rows by the Civilian Conservation Corps across the cutover north in the 1930s.",
     ],
+    uses: {
+      edible: [
+        "Needle tea and inner bark were used like white pine's.",
+      ],
+      medicinal: [
+        "Pitch was applied to wounds and boils as a drawing salve.",
+      ],
+      practical: [
+        "Straight trunks for utility poles, log cabins and lumber.",
+      ],
+    },
+    caution:
+      "Avoid pine-needle tea in pregnancy.",
   },
   {
     id: "jack-pine",
@@ -425,6 +706,18 @@ export const SPECIES = [
       "Many of its cones are sealed with resin and open only in the heat of a fire.",
       "The rare Kirtland's warbler nests almost only in young jack pine stands, mainly in northern Michigan.",
     ],
+    uses: {
+      edible: [
+        "The inner bark was a famine food in the far north.",
+      ],
+      medicinal: [
+        "Cree and Ojibwe used the pitch as a poultice for cuts, boils and splinters.",
+      ],
+      practical: [
+        "Pulpwood, poles and rough lumber.",
+        "Fire-adapted jack pine stands are managed with planned burns and cuts to create habitat for Kirtland's warbler.",
+      ],
+    },
   },
   {
     id: "eastern-hemlock",
@@ -438,9 +731,24 @@ export const SPECIES = [
     idTips:
       "Short, flat needles on tiny stalks, with two white lines beneath. Graceful, drooping leader at the very top. Tiny cones, under an inch long, at branch tips. Deep shade beneath.",
     facts: [
-      "Not related to poison hemlock, the plant that killed Socrates; the name comes from a similar smell of crushed leaves.",
+      "Not related to poison hemlock; the name comes from a similar smell of crushed leaves.",
       "The invasive hemlock woolly adelgid has reached western Michigan and threatens its hemlock forests.",
     ],
+    uses: {
+      edible: [
+        "Needle tea is rich in vitamin C — this tree is safe, unlike the herb poison hemlock.",
+        "The inner bark was a famine food.",
+      ],
+      medicinal: [
+        "The astringent bark was used as a wash for wounds and a gargle for sore throats; needle tea for colds.",
+      ],
+      practical: [
+        "Its bark was the main source of tannin for 19th-century American leather tanneries — whole forests were cut just for bark.",
+        "Rough wood for barn framing and lath.",
+      ],
+    },
+    caution:
+      "Poison hemlock (Conium) is a deadly carrot-family herb with ferny leaves. Only use the tree, and only when you're sure of it.",
   },
   {
     id: "tamarack",
@@ -457,6 +765,15 @@ export const SPECIES = [
       "One of very few deciduous conifers — a bare tamarack in winter can look dead.",
       "Grows farther north than almost any other North American tree, right up to the Arctic tree line.",
     ],
+    uses: {
+      medicinal: [
+        "Ojibwe and other peoples used inner-bark poultices for wounds and burns, and bark tea for colds.",
+      ],
+      practical: [
+        "Rot-resistant wood for fence posts, dock pilings and railroad ties.",
+        "Curved root-and-trunk pieces made natural “knees” for wooden ship frames.",
+      ],
+    },
   },
   {
     id: "northern-white-cedar",
@@ -470,9 +787,21 @@ export const SPECIES = [
     idTips:
       "Flat, fan-like sprays of tiny overlapping scale leaves, fragrant when crushed. Small, upright, bud-like cones. Fibrous bark that peels in long, thin strips.",
     facts: [
-      "“Arborvitae” means tree of life: its vitamin-C-rich tea is thought to have saved Jacques Cartier's crew from scurvy in 1536.",
+      "“Arborvitae” means tree of life, a name given after the scurvy cure.",
       "The most common hedge evergreen in Midwest yards.",
     ],
+    uses: {
+      medicinal: [
+        "Leaf tea, rich in vitamin C, is thought to have cured Jacques Cartier's crew of scurvy in 1536; leaf preparations were also used for coughs and aching joints.",
+      ],
+      practical: [
+        "Rot-resistant wood for fence posts, shingles and log cabins.",
+        "Thin, bendable cedar strips form the ribs and planking of birchbark canoes.",
+        "Cedar leaf oil is used in liniments and fragrances.",
+      ],
+    },
+    caution:
+      "Contains thujone, which is toxic in quantity: no regular or strong teas, and avoid entirely in pregnancy.",
   },
   {
     id: "eastern-redcedar",
@@ -486,9 +815,23 @@ export const SPECIES = [
     idTips:
       "Dense, often narrow, pointed crown. Two kinds of foliage: prickly needles on young growth and tiny scales on older sprays. Waxy blue, berry-like cones. Thin, reddish bark that shreds in strips.",
     facts: [
-      "Not a true cedar but a juniper. Its fragrant red heartwood lines cedar chests.",
+      "Not a true cedar but a juniper.",
       "Without fire it quickly spreads into prairies and pastures.",
     ],
+    uses: {
+      edible: [
+        "The blue, berry-like cones can season game and sauces like juniper berries — in small amounts.",
+      ],
+      medicinal: [
+        "Plains peoples used cone and leaf teas for colds and coughs, and still burn the foliage as a cleansing smudge.",
+      ],
+      practical: [
+        "Aromatic red heartwood lines cedar chests and closets to repel moths; it was once the main pencil wood.",
+        "Rot-resistant fence posts and windbreaks.",
+      ],
+    },
+    caution:
+      "Foliage and cones are toxic in large amounts; avoid in pregnancy.",
   },
   {
     id: "balsam-fir",
@@ -502,9 +845,21 @@ export const SPECIES = [
     idTips:
       "Flat, blunt, fragrant needles with two white stripes beneath; pulled off, they leave a round, suction-cup-like scar. Smooth grey bark with resin blisters. Upright purple cones that fall apart on the tree.",
     facts: [
-      "A classic Christmas tree, prized for its fragrance.",
-      "Its clear resin, Canada balsam, was used to mount microscope slides and glue lenses.",
+      "A classic Christmas tree, prized for its fragrance and needles that stay on.",
+      "Moose browse it heavily through the winter.",
     ],
+    uses: {
+      edible: [
+        "Needle tea; the soft resin was chewed as gum.",
+      ],
+      medicinal: [
+        "Resin from the bark blisters was dabbed on cuts, burns and sores as an antiseptic, and steamed and inhaled for colds.",
+      ],
+      practical: [
+        "Christmas trees, wreaths and fragrant balsam pillows.",
+        "Canada balsam resin was used to glue lenses and mount microscope slides.",
+      ],
+    },
   },
   {
     id: "white-spruce",
@@ -521,6 +876,18 @@ export const SPECIES = [
       "The skunky smell of crushed needles earned it the nickname “cat spruce”.",
       "South Dakota's state tree is the Black Hills spruce, a variety of white spruce.",
     ],
+    uses: {
+      edible: [
+        "Bright green spring tips are edible raw, in syrup or salt, and brewed into vitamin-C-rich spruce beer.",
+      ],
+      medicinal: [
+        "Pitch was used as a salve for wounds and to draw out splinters.",
+      ],
+      practical: [
+        "Split roots were the thread for sewing birchbark canoes and baskets.",
+        "Resonant wood for guitar and piano soundboards.",
+      ],
+    },
   },
   {
     id: "black-spruce",
@@ -535,8 +902,20 @@ export const SPECIES = [
       "Very narrow, spire-like tree with a dense, club-shaped tuft at the top. Short, blue-green needles. Small, purplish, egg-shaped cones clustered near the top that stay on for years. Grows in sphagnum bogs.",
     facts: [
       "Lower branches that touch the moss can take root and grow into new trees.",
-      "Its spruce gum was chewed long before modern chewing gum.",
+      "Its small cones can stay on the tree for years, many opening only after a fire.",
     ],
+    uses: {
+      edible: [
+        "Spring tips and spruce beer, as with white spruce.",
+        "Its hardened resin was sold as America's first commercial chewing gum, in Maine in 1848.",
+      ],
+      medicinal: [
+        "Pitch salve for cuts and sores.",
+      ],
+      practical: [
+        "Long-fibred pulp for paper; roots for lashing and sewing.",
+      ],
+    },
   },
   {
     id: "baldcypress",
@@ -553,6 +932,13 @@ export const SPECIES = [
       "Native to the swamps of southern Illinois, Indiana and Missouri, where some trees are estimated at around 1,000 years old.",
       "Hardy enough to be planted in yards much farther north.",
     ],
+    uses: {
+      practical: [
+        "Called “wood eternal”: its decay-resistant heartwood was used for shingles, docks, boats, water tanks and coffins.",
+        "Knees are carved into folk-art lamps and decoys.",
+        "A tough yard tree for wet spots and rain gardens.",
+      ],
+    },
   },
 
   // ───────────── Flowering & fruit trees ─────────────
@@ -568,9 +954,22 @@ export const SPECIES = [
     idTips:
       "In early spring, clusters of small magenta-pink, pea-like flowers burst straight from bare twigs, branches and even the trunk. Smooth, heart-shaped leaves. Flat, brown pea pods hang on into winter.",
     facts: [
-      "The flowers are edible and add colour to salads.",
-      "A member of the pea family; it's the state tree of Oklahoma.",
+      "A member of the pea family, which shows in its flowers and pods.",
+      "The state tree of Oklahoma.",
     ],
+    uses: {
+      edible: [
+        "The flowers are edible raw — tangy, pea-like and rich in vitamin C — in salads, or pickled.",
+        "Very young pods can be cooked like snow peas.",
+      ],
+      medicinal: [
+        "Native peoples used bark tea for fevers and chest congestion.",
+      ],
+      practical: [
+        "An early-spring nectar source for bees.",
+        "A small, adaptable ornamental.",
+      ],
+    },
   },
   {
     id: "flowering-dogwood",
@@ -587,6 +986,17 @@ export const SPECIES = [
       "The state tree of Missouri.",
       "Dogwood anthracnose, a fungal disease, has killed many wild dogwoods.",
     ],
+    uses: {
+      medicinal: [
+        "The bitter bark was used as a quinine substitute for malaria and fevers, notably in the Confederacy during the Civil War.",
+        "Twigs were chewed into frayed “chew sticks” to clean teeth.",
+      ],
+      practical: [
+        "Very hard, smooth-wearing wood for textile-mill shuttles and spindles, mallets and golf club heads.",
+      ],
+    },
+    caution:
+      "The red berries are for the birds — they are not edible for people.",
   },
   {
     id: "serviceberry",
@@ -600,9 +1010,19 @@ export const SPECIES = [
     idTips:
       "Small tree with clouds of white, five-petalled, strap-like flowers in early spring before the leaves fully open. Smooth grey bark with faint vertical streaks. Finely toothed oval leaves. Small berries ripen red to purple in June.",
     facts: [
-      "The berries taste like a nutty blueberry, if the birds don't get them first.",
       "Folklore says it's named because it bloomed when roads thawed enough for preachers to hold spring services.",
+      "Its flowers are among the first food for spring bees.",
     ],
+    uses: {
+      edible: [
+        "The June berries taste like a nutty blueberry: eat them fresh, or bake them into pies and jam.",
+        "Plains peoples dried serviceberries and pounded them into pemmican.",
+      ],
+      practical: [
+        "Hard, straight shoots for arrow shafts and tool handles.",
+        "A four-season yard tree that feeds dozens of bird species.",
+      ],
+    },
   },
   {
     id: "black-cherry",
@@ -616,9 +1036,23 @@ export const SPECIES = [
     idTips:
       "Young bark is smooth and reddish with horizontal lines (lenticels); old bark breaks into dark, upturned flakes like burnt potato chips. Narrow, glossy leaves with fine teeth and a fuzz of orange hairs along the midrib beneath. Drooping spikes of white flowers, then dark cherries.",
     facts: [
-      "Wilted leaves, twigs and pits release cyanide and can poison livestock.",
-      "Its reddish-brown wood is prized for fine furniture.",
+      "Its fruit feeds more than 30 species of birds.",
+      "Black knot fungus makes the lumpy black swellings often seen on its twigs.",
     ],
+    uses: {
+      edible: [
+        "Ripe cherries make jelly, syrup, wine and “cherry bounce” (fruit steeped in rum or brandy — hence “rum cherry”). Spit out the pits.",
+      ],
+      medicinal: [
+        "Wild cherry bark is a classic cough remedy and is still used to flavour cough syrups and lozenges.",
+      ],
+      practical: [
+        "Reddish-brown heartwood is prized for fine furniture and cabinets.",
+        "A favourite wood for smoking meat.",
+      ],
+    },
+    caution:
+      "Leaves, twigs, bark and pits contain cyanide-forming compounds. Wilted leaves can kill livestock; never eat the pits.",
   },
   {
     id: "american-plum",
@@ -633,8 +1067,19 @@ export const SPECIES = [
       "Small tree that suckers into dense thickets. Side twigs end in sharp thorn-like spurs. Fragrant white flowers before the leaves in spring. Sharply toothed leaves. Small red-to-yellow plums in late summer.",
     facts: [
       "Its thickets shelter birds and are often seen along prairie fencerows.",
-      "The tart plums make excellent jam.",
+      "Blooms are an early feast for native bees.",
     ],
+    uses: {
+      edible: [
+        "Tart-sweet plums for eating fresh, jam, jelly and fruit leather; Plains peoples dried them for winter.",
+      ],
+      practical: [
+        "Rootstock for grafting cultivated plums.",
+        "Its thickets make windbreaks and wildlife cover.",
+      ],
+    },
+    caution:
+      "Leaves, twigs and pits contain cyanide-forming compounds; don't eat the pits.",
   },
   {
     id: "pawpaw",
@@ -648,9 +1093,23 @@ export const SPECIES = [
     idTips:
       "Understory tree in clonal patches, with large (to 12 in), drooping, tropical-looking leaves widest toward the tip that smell of green pepper when crushed. Maroon, bell-shaped spring flowers. Green, potato-shaped fruits in late summer.",
     facts: [
-      "The largest edible fruit native to the United States, with a banana-mango custard flavour. It's Ohio's state native fruit.",
+      "The largest edible fruit native to the United States; it's Ohio's state native fruit.",
       "Its leaves are the only food of zebra swallowtail caterpillars.",
     ],
+    uses: {
+      edible: [
+        "Ripe fruit (soft, fragrant, in September) has a banana-mango custard flavour. Scoop out the flesh for eating fresh, ice cream, bread or beer. It doesn't keep or ship well.",
+      ],
+      medicinal: [
+        "Bark and seeds contain acetogenins, studied in labs as anti-cancer compounds; seed powder was a folk remedy for head lice.",
+      ],
+      practical: [
+        "Native peoples twisted the fibrous inner bark into rope and nets.",
+        "Extracts are used as a natural insecticide.",
+      ],
+    },
+    caution:
+      "Eat only the flesh: the skin and seeds are toxic, and some people get an upset stomach or a rash from handling the fruit.",
   },
   {
     id: "persimmon",
@@ -664,9 +1123,23 @@ export const SPECIES = [
     idTips:
       "Dark bark broken into small, square, blocky plates like alligator skin. Smooth-edged, glossy, oval leaves. Orange fruit about 1–2 in across that hangs on after the leaves drop.",
     facts: [
-      "Unripe fruit is fiercely astringent; once soft and wrinkled it's sweet as candy.",
+      "A member of the ebony family.",
       "Folklore says the shape inside a split seed — spoon, knife or fork — predicts the winter.",
     ],
+    uses: {
+      edible: [
+        "Only fully ripe fruit — soft, wrinkled, often after frost — is sweet, like dates. It's the star of Indiana persimmon pudding.",
+        "Roasted seeds were a Civil War coffee substitute.",
+      ],
+      medicinal: [
+        "The astringent unripe fruit and bark were used for sore throats and diarrhea.",
+      ],
+      practical: [
+        "Its hard, shock-resistant wood (an ebony relative) made the heads of classic “persimmon woods” golf clubs and textile shuttles.",
+      ],
+    },
+    caution:
+      "Unripe fruit is fiercely astringent, and eating lots of it can form hard masses (bezoars) in the stomach.",
   },
   {
     id: "cockspur-hawthorn",
@@ -683,6 +1156,20 @@ export const SPECIES = [
       "Crus-galli means “rooster's spur”, after the thorns.",
       "Shrikes sometimes impale their prey on hawthorn thorns.",
     ],
+    uses: {
+      edible: [
+        "The haws are mealy raw but make jelly or fruit leather when cooked (strain out the seeds).",
+      ],
+      medicinal: [
+        "Hawthorn berries, leaves and flowers are a long-standing heart tonic, and remain under study for heart failure.",
+      ],
+      practical: [
+        "The long thorns served as awls, pins and fish hooks.",
+        "Planted as an impenetrable living fence; tough wood for tool handles.",
+      ],
+    },
+    caution:
+      "Seeds contain cyanide-forming compounds. Hawthorn can interact with heart and blood pressure medicines — check with a doctor.",
   },
   {
     id: "prairie-crabapple",
@@ -697,8 +1184,19 @@ export const SPECIES = [
       "Small, thicket-forming tree with stout, thorn-like spur shoots. Fragrant pink buds open to pinkish-white apple blossoms in late spring. Toothed, sometimes shallowly lobed leaves. Small, hard, waxy green apples.",
     facts: [
       "Native to the prairies and savannas of the Midwest; the species name means “of Iowa”.",
-      "The sour fruit softens over winter and feeds birds and wildlife.",
+      "The fruit softens over winter and feeds birds and wildlife.",
     ],
+    uses: {
+      edible: [
+        "Too sour raw, but cooked down they make excellent jelly, cider and preserves. Native peoples buried them over winter to soften and sweeten.",
+      ],
+      practical: [
+        "So rich in pectin that a few crabapples help other jams set.",
+        "Hard wood for tool handles and smoking meat.",
+      ],
+    },
+    caution:
+      "The seeds contain cyanide-forming compounds; don't eat the cores in quantity.",
   },
   {
     id: "sassafras",
@@ -712,9 +1210,24 @@ export const SPECIES = [
     idTips:
       "Three leaf shapes on one tree: plain ovals, two-lobed “mittens” and three-lobed leaves. Bright green twigs smell spicy, like root beer, when scratched. Brilliant orange-red fall colour. Forms colonies along field edges.",
     facts: [
-      "Its root bark once flavoured root beer, until the FDA banned its oil (safrole) as a food additive in 1960.",
-      "Ground dried leaves are filé powder, used to thicken gumbo.",
+      "Its root bark once flavoured root beer.",
+      "Spicebush swallowtail caterpillars feed on its leaves.",
     ],
+    uses: {
+      edible: [
+        "Dried, ground leaves are filé powder, which thickens and flavours gumbo.",
+        "Young leaves can be nibbled raw; they taste lemony and mucilaginous.",
+      ],
+      medicinal: [
+        "Root-bark tea was a famous spring tonic, and sassafras was one of the first exports from Virginia to Europe, sold as a cure-all.",
+      ],
+      practical: [
+        "Aromatic, rot-resistant wood for fence posts and small boats.",
+        "The bark gives an orange dye.",
+      ],
+    },
+    caution:
+      "The roots and bark contain safrole, a likely carcinogen banned as a food additive by the FDA in 1960. Avoid root tea; the leaves contain little.",
   },
   {
     id: "northern-catalpa",
@@ -729,8 +1242,16 @@ export const SPECIES = [
       "Huge, heart-shaped leaves (to 12 in) arranged in whorls of three. Showy clusters of white, frilly flowers with purple and yellow spots inside in early summer. Long, thin, bean-like pods hang all winter.",
     facts: [
       "Originally native only to a small area near where the Ohio meets the Mississippi; now planted throughout the Midwest.",
-      "Catalpa sphinx caterpillars, called “catalpa worms”, are prized fishing bait.",
+      "Tiny nectar glands on its leaves attract ants, which help guard it from leaf-eaters.",
     ],
+    uses: {
+      practical: [
+        "Planted in plantations for rot-resistant fence posts and railroad ties.",
+        "Catalpa sphinx caterpillars (“catalpa worms”) are raised on it as prized fishing bait.",
+      ],
+    },
+    caution:
+      "The pods, seeds and roots are not edible.",
   },
 
   // ───────────── Other broadleaf trees ─────────────
@@ -747,8 +1268,22 @@ export const SPECIES = [
       "Triangular leaves with coarse, curved teeth on flattened stalks, so they rattle and flutter in the breeze. Thick, deeply furrowed grey bark on massive trunks. Fluffy cotton-carried seeds fill the air in early summer.",
     facts: [
       "The state tree of both Kansas and Nebraska.",
-      "Among the fastest-growing trees in North America; a landmark for pioneers crossing the plains, where it meant water.",
+      "A landmark for pioneers crossing the plains, where it meant water.",
     ],
+    uses: {
+      edible: [
+        "Plains peoples ate the sweet inner bark and young shoots in spring, and fed the bark to horses in winter.",
+      ],
+      medicinal: [
+        "The sticky, fragrant spring buds are infused in oil to make “Balm of Gilead” salve for sore muscles and dry skin.",
+      ],
+      practical: [
+        "Light wood for crates, pallets and plywood; once hollowed into dugout canoes.",
+        "Dry cottonwood root is a classic hand-drill fire-starting wood.",
+      ],
+    },
+    caution:
+      "The bud salve contains salicin, like aspirin; skip it if you're allergic to aspirin.",
   },
   {
     id: "quaking-aspen",
@@ -765,6 +1300,20 @@ export const SPECIES = [
       "The most widely distributed tree in North America.",
       "A single grove can be one organism joined by its roots; Utah's “Pando” clone is one of the largest living things on Earth.",
     ],
+    uses: {
+      edible: [
+        "The inner bark is a spring famine food.",
+      ],
+      medicinal: [
+        "The bark contains salicin and was brewed for fever and pain, much like willow; the chalky powder on the bark was a folk sunscreen.",
+      ],
+      practical: [
+        "Splinter-free, resin-free wood for sauna benches, chopsticks, matches and tongue depressors.",
+        "Pulp and oriented strand board.",
+      ],
+    },
+    caution:
+      "Contains salicin; avoid if you can't take aspirin.",
   },
   {
     id: "paper-birch",
@@ -778,9 +1327,23 @@ export const SPECIES = [
     idTips:
       "Chalky white bark that peels in thin, papery horizontal sheets, marked with black horizontal lenticels. Oval, double-toothed leaves. Drooping catkins.",
     facts: [
-      "The Anishinaabe (Ojibwe) and other peoples built canoes, containers and wigwam covers from its waterproof bark.",
-      "The oily bark burns even when wet, making it a classic fire starter.",
+      "Its white bark reflects sunlight, protecting the trunk from winter sun damage.",
+      "Short-lived and sun-loving, it's often the first tree to return after fire or logging.",
     ],
+    uses: {
+      edible: [
+        "Sap tapped in spring is a refreshing drink or can be boiled into birch syrup (about 100:1).",
+      ],
+      medicinal: [
+        "Bark contains betulin; powdered bark and poultices were used on rashes and burns, and leaf tea as a mild diuretic.",
+      ],
+      practical: [
+        "The Anishinaabe (Ojibwe) and other peoples built canoes, baskets, scrolls and wigwam covers from the waterproof bark.",
+        "Bark burns even when wet — the classic fire starter; heated bark yields birch tar glue.",
+      ],
+    },
+    caution:
+      "Peel bark only from dead or fallen trees: stripping a living birch scars or kills it.",
   },
   {
     id: "river-birch",
@@ -794,9 +1357,18 @@ export const SPECIES = [
     idTips:
       "Salmon-pink to cinnamon-brown bark that peels in shaggy, papery curls; old trunks become dark and scaly. Diamond-shaped, double-toothed leaves. Often multi-trunked along streams.",
     facts: [
-      "Unlike most birches it tolerates heat and flooding, and resists the bronze birch borer, so it's popular in landscaping.",
+      "Unlike most birches it thrives in hot summers and heavy soils.",
       "Its seeds ripen in late spring, just as river floods recede.",
     ],
+    uses: {
+      edible: [
+        "Can be tapped in spring like other birches for sap and syrup.",
+      ],
+      practical: [
+        "Planted along stream banks to stop erosion.",
+        "A heat- and flood-tolerant ornamental that resists bronze birch borer.",
+      ],
+    },
   },
   {
     id: "american-sycamore",
@@ -810,9 +1382,20 @@ export const SPECIES = [
     idTips:
       "Camouflage-patterned bark that flakes off in patches, revealing ghostly white upper limbs. Very large, maple-like leaves with shallow lobes (alternate, not opposite). Round, bristly seed balls dangle on long stalks all winter.",
     facts: [
-      "Its trunk can grow wider than any other eastern hardwood; hollow sycamores once sheltered settlers and livestock.",
+      "Its trunk can grow wider than any other eastern hardwood.",
       "Its rigid bark can't stretch as the tree grows, so it flakes away.",
     ],
+    uses: {
+      edible: [
+        "Can be tapped for a mild syrup.",
+      ],
+      practical: [
+        "Interlocked grain resists splitting: butcher blocks, buttons (“buttonwood”) and crates.",
+        "Giant hollow trunks were used as smokehouses and animal shelters, and single trunks were carved into large dugout canoes.",
+      ],
+    },
+    caution:
+      "Fuzz from young leaves and seed balls can irritate the eyes and throat.",
   },
   {
     id: "american-elm",
@@ -829,6 +1412,19 @@ export const SPECIES = [
       "The state tree of North Dakota.",
       "Dutch elm disease, arriving in the 1930s, killed most of the elms that once arched over Midwest streets.",
     ],
+    uses: {
+      edible: [
+        "The young, green seeds are edible raw in spring and taste mild and nutty.",
+        "The inner bark was a famine food.",
+      ],
+      medicinal: [
+        "Its inner bark was used, like its cousin slippery elm, as a soothing poultice, though it is less mucilaginous.",
+      ],
+      practical: [
+        "Interlocking grain that won't split made it the wood for wagon-wheel hubs, saddle frames and boxes.",
+        "Inner-bark fibre makes rope.",
+      ],
+    },
   },
   {
     id: "hackberry",
@@ -842,9 +1438,21 @@ export const SPECIES = [
     idTips:
       "Grey bark covered in distinctive warty, corky ridges and knobs. Toothed leaves lopsided at the base, often bumpy with small nipple galls. Small, dark purple, pea-sized berries.",
     facts: [
-      "The bumps on its leaves are galls made by tiny insects called psyllids.",
+      "Hackberry seeds turn up at ancient human sites around the world — one of humanity's oldest snacks.",
       "The host plant of hackberry emperor and American snout butterflies.",
     ],
+    uses: {
+      edible: [
+        "The small berries have a thin, date-like sweet skin over a crunchy seed. Pound berries and seeds together into a nutritious paste, or nibble them straight from the tree.",
+      ],
+      medicinal: [
+        "Some Native peoples used bark tea for sore throats.",
+      ],
+      practical: [
+        "Wood for furniture, crates and firewood.",
+        "One of the toughest street trees for drought, wind and poor soil.",
+      ],
+    },
   },
   {
     id: "basswood",
@@ -858,9 +1466,24 @@ export const SPECIES = [
     idTips:
       "Large, heart-shaped leaves, lopsided at the base, with sharp teeth. Fragrant, creamy flower clusters dangle from a long, pale, leafy wing (bract). Plump red buds. Often sprouts several trunks from the base.",
     facts: [
-      "Its summer flowers draw so many bees that it's called the “bee tree”, and basswood honey is prized.",
-      "Its soft, even wood is a favourite of carvers, and the fibrous inner bark (bast) was twisted into rope.",
+      "Its summer flowers draw so many bees that it's called the “bee tree”.",
+      "Often sprouts a ring of trunks from an old stump.",
     ],
+    uses: {
+      edible: [
+        "Young spring leaves are mild and tender, among the best wild salad greens.",
+        "The flowers make a fragrant tea, and bees turn them into prized basswood honey.",
+      ],
+      medicinal: [
+        "Linden-flower tea is a traditional mild sedative and a remedy for colds, fevers and nervous tension.",
+      ],
+      practical: [
+        "The fibrous inner bark (bast) was twisted into rope, nets and mats.",
+        "Soft, even wood for carving, piano keys and beehive frames; a classic hand-drill fire board.",
+      ],
+    },
+    caution:
+      "Drink flower tea in moderation.",
   },
   {
     id: "tulip-tree",
@@ -877,6 +1500,18 @@ export const SPECIES = [
       "The state tree of Indiana.",
       "Not a poplar at all, but a member of the magnolia family, and one of the tallest eastern hardwoods.",
     ],
+    uses: {
+      edible: [
+        "Its nectar-rich flowers produce dark, rich tulip poplar honey.",
+      ],
+      medicinal: [
+        "Root and inner bark were a 19th-century fever remedy and quinine substitute.",
+      ],
+      practical: [
+        "Light, straight trunks were hollowed into large dugout canoes and hewn into log cabins.",
+        "Lumber for siding, trim, cabinet interiors and plywood.",
+      ],
+    },
   },
   {
     id: "green-ash",
@@ -893,6 +1528,14 @@ export const SPECIES = [
       "The emerald ash borer, found near Detroit in 2002, has killed hundreds of millions of ash trees across the Midwest.",
       "It was the go-to street tree after Dutch elm disease, so many towns lost their trees twice.",
     ],
+    uses: {
+      practical: [
+        "Strong, springy wood for tool handles, bats, snowshoe frames and bows.",
+        "Firewood that burns well even unseasoned.",
+      ],
+    },
+    caution:
+      "Don't move ash firewood: it spreads emerald ash borer.",
   },
   {
     id: "white-ash",
@@ -906,9 +1549,20 @@ export const SPECIES = [
     idTips:
       "Opposite, pinnate leaves with 5–9 leaflets, pale whitish underneath. Diamond-patterned bark. U-shaped leaf scar that wraps around the bud. Purple-bronze fall colour.",
     facts: [
-      "Strong, springy white ash has long been the wood of choice for baseball bats and tool handles.",
+      "Old folklore claimed rattlesnakes avoid ash leaves — they don't.",
       "Like other ashes, it's being devastated by the emerald ash borer.",
     ],
+    uses: {
+      medicinal: [
+        "Bark tea was a folk tonic and fever remedy.",
+      ],
+      practical: [
+        "The traditional wood for baseball bats, hockey sticks, oars and tool handles.",
+        "Bent into snowshoe and canoe frames; burns well even green.",
+      ],
+    },
+    caution:
+      "Don't move ash firewood: it spreads emerald ash borer.",
   },
   {
     id: "honey-locust",
@@ -925,6 +1579,17 @@ export const SPECIES = [
       "Thornless varieties are among the most planted street trees in the Midwest.",
       "Its huge thorns may have evolved to fend off Ice Age mammoths and giant ground sloths.",
     ],
+    uses: {
+      edible: [
+        "The sweet pulp lining young pods can be eaten raw or boiled into a molasses-like sweetener — the “honey” in its name.",
+      ],
+      practical: [
+        "Its thorns were used as pins, nails and spear points.",
+        "Pods are livestock fodder; thornless varieties are tough street trees.",
+      ],
+    },
+    caution:
+      "Don't confuse it with black locust, whose seeds, bark and leaves are toxic. The thorns can cause nasty puncture wounds.",
   },
   {
     id: "kentucky-coffeetree",
@@ -938,9 +1603,17 @@ export const SPECIES = [
     idTips:
       "Enormous doubly compound leaves, up to 3 ft long, with many small oval leaflets. Thick, stubby, almost bare-looking winter twigs. Grey bark with scaly ridges curling at the edges. Thick, leathery pods with hard seeds.",
     facts: [
-      "Settlers roasted the seeds as a coffee substitute; raw seeds and pods are poisonous.",
       "Its leaves are among the largest of any North American tree, and it's leafless for half the year.",
+      "Its pods may once have been eaten and spread by giant Ice Age mammals.",
     ],
+    uses: {
+      practical: [
+        "Rot-resistant wood for fence posts and rails.",
+        "The hard seeds were used as beads and as dice in a Meskwaki game.",
+      ],
+    },
+    caution:
+      "Raw seeds and pod pulp contain cytisine and are poisonous to people and livestock. Settlers roasted the seeds as a coffee substitute, but it's not worth the risk.",
   },
   {
     id: "ironwood",
@@ -954,9 +1627,18 @@ export const SPECIES = [
     idTips:
       "Small understory tree with brown bark broken into thin, shreddy vertical strips. Birch-like, double-toothed leaves. Papery seed sacs hang in clusters that look like hops.",
     facts: [
-      "One of the hardest, heaviest woods in North America, once used for tool handles and sled runners.",
       "Thrives in the shade beneath oaks and maples.",
+      "Its hop-like fruit clusters feed grouse, turkeys and songbirds.",
     ],
+    uses: {
+      medicinal: [
+        "Some Native peoples used inner-bark tea for coughs and toothache.",
+      ],
+      practical: [
+        "One of the hardest native woods: mallets, levers, tool handles and sled runners.",
+        "Superb firewood.",
+      ],
+    },
   },
   {
     id: "musclewood",
@@ -970,9 +1652,17 @@ export const SPECIES = [
     idTips:
       "Smooth, blue-grey bark over a fluted, sinewy trunk that looks like flexed muscles. Small, double-toothed leaves. Seeds hang in clusters, each on a three-pointed leafy wing.",
     facts: [
-      "Its tough wood resists splitting; pioneers used it for mallets and ox yokes.",
       "A shade-loving understory tree of stream banks and moist woods.",
+      "Beavers love it — look for gnawed stumps along streams.",
     ],
+    uses: {
+      medicinal: [
+        "Some Native peoples used inner-bark tea for digestive complaints.",
+      ],
+      practical: [
+        "Tough, non-splitting wood for mallets, ox yokes, bowls and tool handles.",
+      ],
+    },
   },
   {
     id: "black-willow",
@@ -987,8 +1677,19 @@ export const SPECIES = [
       "Long, narrow, lance-shaped leaves with fine teeth, green on both sides. Dark, deeply furrowed, shaggy bark. Often several leaning trunks right at the water's edge.",
     facts: [
       "The largest native willow in North America.",
-      "Willow bark contains salicin, the natural forerunner of aspirin; cut branches root readily and are used to stabilise stream banks.",
+      "Willow charcoal was once a key ingredient of gunpowder.",
     ],
+    uses: {
+      medicinal: [
+        "The bark contains salicin and was brewed for pain and fever. It's the natural forerunner of aspirin.",
+      ],
+      practical: [
+        "Flexible shoots for wicker baskets and furniture.",
+        "Cut branches stuck in wet ground root readily as “live stakes” to stabilise stream banks; soaking twigs in water makes a natural rooting hormone.",
+      ],
+    },
+    caution:
+      "Contains salicin; avoid it if you can't take aspirin, and don't give it to children.",
   },
   {
     id: "osage-orange",
@@ -1002,9 +1703,18 @@ export const SPECIES = [
     idTips:
       "Bumpy, brain-like, softball-sized green fruits that drop in fall. Stiff thorns at the leaf bases. Glossy, pointed leaves. Orange-brown, furrowed bark; cut wood is bright yellow-orange and twigs bleed milky sap.",
     facts: [
-      "Native to the Red River region of Texas and Oklahoma, it was planted by the millions as living “hedge rows” on Midwest farms before barbed wire.",
-      "Its rot-proof wood makes the best fence posts, and Native peoples prized it for bows — hence bois d'arc, “bow wood”.",
+      "Native to the Red River region of Texas and Oklahoma, it was planted by the millions on Midwest farms.",
+      "Its giant fruits may once have been eaten by mammoths and giant ground sloths.",
     ],
+    uses: {
+      practical: [
+        "One of the world's best bow woods — bois d'arc, “bow wood”.",
+        "Rot-proof fence posts that last for decades; the wood gives a yellow dye and burns extremely hot.",
+        "Planted as living “hedge rows” before barbed wire.",
+      ],
+    },
+    caution:
+      "The fruit isn't edible, and the milky sap can irritate skin. (Hedge apples are said to repel spiders, but studies show it doesn't work.)",
   },
 
   // ───────────── Non-native & invasive ─────────────
@@ -1023,6 +1733,17 @@ export const SPECIES = [
       "A European tree planted along streets, it now invades woodlands, where its dense shade crowds out native wildflowers.",
       "The milky sap test is the quickest way to tell it from sugar maple.",
     ],
+    uses: {
+      edible: [
+        "Can be tapped for syrup like other maples.",
+      ],
+      practical: [
+        "A shade-tolerant, pollution-tolerant street tree — but don't plant it near woods.",
+        "Its seedlings are easy to pull while small.",
+      ],
+    },
+    caution:
+      "Invasive: please remove seedlings and choose a native maple instead.",
   },
   {
     id: "tree-of-heaven",
@@ -1039,6 +1760,17 @@ export const SPECIES = [
       "From China, it sprouts from cracks in pavement and spreads aggressively by root suckers.",
       "The favourite host of the invasive spotted lanternfly, which is spreading into the Midwest.",
     ],
+    uses: {
+      medicinal: [
+        "The bark (chun pi) is used in traditional Chinese medicine for diarrhea and dysentery.",
+      ],
+      practical: [
+        "Brought over in the 1800s, partly as food for ailanthus silk moths.",
+        "Cutting it just makes it resprout; control takes herbicide applied by professionals or careful volunteers.",
+      ],
+    },
+    caution:
+      "The sap can cause skin rashes, and there are reports of heart inflammation in people who cut it bare-handed. Wear gloves and long sleeves.",
   },
   {
     id: "siberian-elm",
@@ -1055,6 +1787,16 @@ export const SPECIES = [
       "Planted in Great Plains shelterbelts after the Dust Bowl because it survives drought and Dutch elm disease.",
       "Its brittle limbs break in storms and its seeds sprout everywhere.",
     ],
+    uses: {
+      edible: [
+        "The young, green seeds are edible raw in spring; in northern China they are called “elm money” and cooked into dishes.",
+      ],
+      practical: [
+        "A drought-hardy windbreak and firewood tree.",
+      ],
+    },
+    caution:
+      "Invasive: don't plant it.",
   },
   {
     id: "callery-pear",
@@ -1071,6 +1813,17 @@ export const SPECIES = [
       "Once the most popular ornamental tree, its seedlings now form thorny thickets in old fields.",
       "Ohio banned its sale starting in 2023.",
     ],
+    uses: {
+      edible: [
+        "The marble-sized fruit is hard and astringent; it softens after frost, but it's food for birds, not people.",
+      ],
+      practical: [
+        "Hard wood for turning.",
+        "Remove and replace with native serviceberry, redbud or hawthorn.",
+      ],
+    },
+    caution:
+      "Invasive and weak-wooded: it splits in storms. Its thorny wild offspring can puncture tyres.",
   },
   {
     id: "common-buckthorn",
@@ -1085,8 +1838,19 @@ export const SPECIES = [
       "Small tree or large shrub with oval, finely toothed leaves whose veins curve toward the tip. Twigs often end in a sharp thorn between the last pair of buds. Scrape the bark to reveal orange inner bark. Black berries; leaves stay green long after native trees turn.",
     facts: [
       "Restricted or banned from sale in several Midwest states, including Minnesota and Wisconsin.",
-      "Its berries are a strong laxative for birds, which spread the seeds far and wide.",
+      "It leafs out early and drops leaves late, shading out native wildflowers.",
     ],
+    uses: {
+      medicinal: [
+        "The berries and bark were a powerful purgative (hence cathartica) — now considered far too harsh to use.",
+      ],
+      practical: [
+        "The bark gives a yellow dye.",
+        "Pull small plants, and cut larger ones and treat the stumps, or they resprout.",
+      ],
+    },
+    caution:
+      "The berries cause severe vomiting and diarrhea; don't eat them.",
   },
   {
     id: "white-mulberry",
@@ -1103,6 +1867,20 @@ export const SPECIES = [
       "Brought from Asia in colonial times for a silk industry that never took off.",
       "It hybridises with the native red mulberry, threatening that species.",
     ],
+    uses: {
+      edible: [
+        "Sweet berries ripen in early summer — eat them fresh, in jam, or dried like raisins.",
+        "Young leaves are edible cooked, and are steeped into tea.",
+      ],
+      medicinal: [
+        "Mulberry leaf tea is used in traditional Chinese medicine and is being studied for blood-sugar control.",
+      ],
+      practical: [
+        "The only food of silkworms.",
+      ],
+    },
+    caution:
+      "Unripe berries and the milky sap can upset the stomach or irritate skin.",
   },
 ];
 

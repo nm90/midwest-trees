@@ -1,4 +1,4 @@
-import { SPECIES, CATEGORIES, HABITATS, byId } from "./data.js";
+import { SPECIES, CATEGORIES, HABITATS, USES, byId } from "./data.js";
 import * as store from "./store.js";
 import * as media from "./media.js";
 
@@ -26,17 +26,18 @@ function parseHash() {
   return { view: parts[0] || "", arg: parts[1] ? decodeURIComponent(parts[1]) : null, params: new URLSearchParams(query) };
 }
 
-function filterSpecies({ cat = "", hab = "", q = "", status = "" } = {}) {
+function filterSpecies({ cat = "", hab = "", use = "", q = "", status = "" } = {}) {
   const needle = q.trim().toLowerCase();
   return SPECIES.filter((s) => {
     if (cat && s.cat !== cat) return false;
     if (hab && !s.habitats.includes(hab)) return false;
+    if (use && !s.uses[use]) return false;
     if (status === "new" && store.isSeen(s.id)) return false;
     if (status === "learning" && (!store.isSeen(s.id) || store.isLearned(s.id))) return false;
     if (status === "learned" && !store.isLearned(s.id)) return false;
     if (status === "due" && !store.isDue(s.id)) return false;
     if (needle) {
-      const hay = [s.common, s.sci, s.family, ...s.aka].join(" ").toLowerCase();
+      const hay = [s.common, s.sci, s.family, ...s.aka, ...Object.values(s.uses).flat()].join(" ").toLowerCase();
       if (!hay.includes(needle)) return false;
     }
     return true;
@@ -55,6 +56,53 @@ function masteryDots(id) {
   let dots = "";
   for (let i = 1; i <= store.MAX_BOX; i++) dots += `<i class="${i <= box ? "on" : ""}"></i>`;
   return `<span class="dots" title="Mastery ${box}/${store.MAX_BOX}" aria-label="Mastery ${box} of ${store.MAX_BOX}">${dots}</span>`;
+}
+
+// Small emoji row showing which kinds of use a species has.
+function useIcons(sp) {
+  return Object.entries(USES)
+    .filter(([k]) => sp.uses[k])
+    .map(([k, u]) => `<span class="use-icon" title="${esc(u.label)}" aria-label="${esc(u.label)}">${u.emoji}</span>`)
+    .join("");
+}
+
+function cautionHtml(sp, cls = "") {
+  return sp.caution ? `<p class="caution ${cls}"><b>⚠ Caution:</b> ${esc(sp.caution)}</p>` : "";
+}
+
+// Full "uses" section for the species page.
+function usesSection(sp) {
+  const blocks = Object.entries(USES)
+    .filter(([k]) => sp.uses[k])
+    .map(([k, u]) => `
+      <div class="use-block use-${k}">
+        <h3><span aria-hidden="true">${u.emoji}</span> ${esc(u.heading)}</h3>
+        <ul>${sp.uses[k].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>`)
+    .join("");
+  return `
+    <section class="uses">
+      <h2>Uses</h2>
+      ${cautionHtml(sp)}
+      <div class="use-grid">${blocks}</div>
+      ${sp.uses.medicinal ? `<p class="use-note">Medicinal notes describe traditional and historical uses, not advice. Talk to a doctor before using any plant as medicine.</p>` : ""}
+    </section>`;
+}
+
+// Compact uses list for flashcard backs and quiz feedback.
+function usesCompact(sp) {
+  return `<ul class="uses-compact">${Object.entries(USES)
+    .filter(([k]) => sp.uses[k])
+    .map(([k, u]) => `<li><span aria-hidden="true">${u.emoji}</span> <b>${esc(u.label)}:</b> ${esc(sp.uses[k][0])}</li>`)
+    .join("")}</ul>${cautionHtml(sp, "small")}`;
+}
+
+// One or two use notes, names hidden, for "uses" flashcards and quiz questions.
+function useClue(sp) {
+  const notes = shuffle(Object.entries(sp.uses).flatMap(([k, xs]) => xs.map((x) => [k, x]))).slice(0, 2);
+  return notes
+    .map(([k, x]) => `<p class="use-clue"><span class="eyebrow">${USES[k].emoji} ${esc(USES[k].label)}</span>${esc(redact(x, sp))}</p>`)
+    .join("");
 }
 
 const LEAF_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16Zm0 0c3-4 6-7 10-10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -351,7 +399,7 @@ function viewHome() {
       <div class="hero-text">
         <p class="eyebrow">Field study · ${SPECIES.length} species</p>
         <h1>Learn to identify the trees of the Midwest</h1>
-        <p class="lede">From bur oak savannas and sugar maple woods to riverbank cottonwoods and northwoods pines — browse the field guide, drill with flashcards, and test yourself with photo quizzes.</p>
+        <p class="lede">Know a tree, and know what it’s good for: nuts and syrup, traditional remedies, bow wood and fire starters — plus what’s poisonous. Browse the field guide, drill with flashcards and test yourself with quizzes.</p>
         <div class="actions">
           <a class="btn primary" href="#/flashcards">Study flashcards</a>
           <a class="btn" href="#/quiz">Take a quiz</a>
@@ -383,6 +431,23 @@ function viewHome() {
         <div class="stat"><b>${s.unseen}</b><span><i class="key"></i>Not started</span></div>
         <div class="stat"><b>${st.bestScore || 0}%</b><span>Best quiz</span></div>
         <div class="stat"><b>${st.bestStreak || 0}</b><span>Best streak</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Explore by use</h2>
+      <div class="tiles">
+        ${Object.entries(USES)
+          .map(([key, u]) => {
+            const ids = SPECIES.filter((sp) => sp.uses[key]).map((sp) => sp.id);
+            const sum = store.summary(ids);
+            return `<a class="tile" href="#/guide?use=${key}">
+              <span class="tile-emoji" aria-hidden="true">${u.emoji}</span>
+              <span class="tile-label">${esc(u.heading)}</span>
+              <span class="tile-meta">${ids.length} trees · ${sum.learned} learned</span>
+            </a>`;
+          })
+          .join("")}
       </div>
     </section>
 
@@ -432,19 +497,24 @@ function viewGuide(params) {
     q: params.get("q") || "",
     cat: params.get("cat") || "",
     hab: params.get("hab") || "",
+    use: params.get("use") || "",
     status: params.get("status") || "",
   };
 
   app.innerHTML = `
     <header class="view-head">
       <h1>Field guide</h1>
-      <p class="lede">Tap any tree to see how to recognise it.</p>
+      <p class="lede">Tap any tree to see how to recognise it and what it’s used for.</p>
     </header>
     <div class="filters" role="search">
-      <input type="search" id="q" placeholder="Search names, families…" value="${esc(f.q)}" aria-label="Search trees">
+      <input type="search" id="q" placeholder="Search names, families, uses (e.g. syrup, dye)…" value="${esc(f.q)}" aria-label="Search trees">
       <select id="hab" aria-label="Habitat">
         <option value="">All habitats</option>
         ${Object.entries(HABITATS).map(([k, v]) => `<option value="${k}" ${k === f.hab ? "selected" : ""}>${esc(v)}</option>`).join("")}
+      </select>
+      <select id="use" aria-label="Use">
+        <option value="">Any use</option>
+        ${Object.entries(USES).map(([k, u]) => `<option value="${k}" ${k === f.use ? "selected" : ""}>${u.emoji} ${esc(u.heading)}</option>`).join("")}
       </select>
       <select id="status" aria-label="Progress">
         ${[["", "Any progress"], ["new", "Not started"], ["learning", "Learning"], ["learned", "Learned"], ["due", "Due for review"]]
@@ -487,6 +557,7 @@ function viewGuide(params) {
                 <div class="card-foot">
                   <span class="badge ${m.cls}">${m.text}</span>
                   ${s.origin === "introduced" ? `<span class="badge intro">Introduced</span>` : ""}
+                  <span class="use-icons">${useIcons(s)}${s.caution ? `<span class="use-icon" title="Has a caution" aria-label="Has a caution">⚠️</span>` : ""}</span>
                 </div>
               </div>
             </a>`;
@@ -498,6 +569,7 @@ function viewGuide(params) {
 
   app.querySelector("#q").addEventListener("input", (e) => { f.q = e.target.value; syncUrl(); render(); });
   app.querySelector("#hab").addEventListener("change", (e) => { f.hab = e.target.value; syncUrl(); render(); });
+  app.querySelector("#use").addEventListener("change", (e) => { f.use = e.target.value; syncUrl(); render(); });
   app.querySelector("#status").addEventListener("change", (e) => { f.status = e.target.value; syncUrl(); render(); });
   app.querySelector("#cats").addEventListener("click", (e) => {
     const b = e.target.closest("[data-cat]");
@@ -541,6 +613,8 @@ function viewSpecies(id) {
           <h2>How to recognise it</h2>
           <p>${esc(sp.idTips)}</p>
         </section>
+
+        ${usesSection(sp)}
 
         <section>
           <h2>Did you know?</h2>
@@ -618,6 +692,7 @@ function deckOptions(selected) {
     ["all", `All trees (${SPECIES.length})`],
     ["due", `Due for review (${store.summary(ALL_IDS).due})`],
     ["new", `Not started yet (${store.summary(ALL_IDS).unseen})`],
+    ...Object.entries(USES).map(([k, u]) => [`use:${k}`, `${u.emoji} ${u.heading} (${SPECIES.filter((s) => s.uses[k]).length})`]),
     ...Object.entries(CATEGORIES).map(([k, c]) => [k, `${c.label} (${SPECIES.filter((s) => s.cat === k).length})`]),
   ];
   return opts.map(([k, v]) => `<option value="${k}" ${k === selected ? "selected" : ""}>${esc(v)}</option>`).join("");
@@ -628,6 +703,7 @@ function deckSpecies(deck, ids) {
   if (deck === "due") return filterSpecies({ status: "due" });
   if (deck === "new") return filterSpecies({ status: "new" });
   if (CATEGORIES[deck]) return filterSpecies({ cat: deck });
+  if (deck?.startsWith("use:") && USES[deck.slice(4)]) return filterSpecies({ use: deck.slice(4) });
   return SPECIES.slice();
 }
 
@@ -663,7 +739,8 @@ function viewFlashcards(params) {
         <legend>Front of card</legend>
         <label class="radio"><input type="radio" name="face" value="photo" ${face === "photo" ? "checked" : ""}> Photo</label>
         <label class="radio"><input type="radio" name="face" value="clue" ${face === "clue" ? "checked" : ""}> Field description</label>
-        <label class="radio"><input type="radio" name="face" value="name" ${face === "name" ? "checked" : ""}> Name (recall the features)</label>
+        <label class="radio"><input type="radio" name="face" value="uses" ${face === "uses" ? "checked" : ""}> Uses (which tree is good for this?)</label>
+        <label class="radio"><input type="radio" name="face" value="name" ${face === "name" ? "checked" : ""}> Name (recall the features and uses)</label>
       </fieldset>
       <button class="btn primary" type="submit">Start studying</button>
     </form>
@@ -720,7 +797,9 @@ function startFlashcards(list, face) {
         ? `<div class="photo fc-photo loading"><span class="ph">${LEAF_SVG}</span></div>`
         : face === "clue"
           ? `<div class="fc-clue"><span class="eyebrow">${CATEGORIES[sp.cat].emoji} ${esc(CATEGORIES[sp.cat].label)}</span><p>${esc(redact(sp.idTips, sp))}</p></div>`
-          : `<div class="fc-clue"><h2>${esc(sp.common)}</h2><p class="sci big">${esc(sp.sci)}</p><p class="hint">What does it look like? Where does it grow?</p></div>`;
+          : face === "uses"
+            ? `<div class="fc-clue">${useClue(sp)}<p class="hint">Which tree is this?</p></div>`
+            : `<div class="fc-clue"><h2>${esc(sp.common)}</h2><p class="sci big">${esc(sp.sci)}</p><p class="hint">What does it look like? What is it used for?</p></div>`;
 
     app.innerHTML = `
       <div class="session-head">
@@ -740,6 +819,7 @@ function startFlashcards(list, face) {
             <p class="sci big">${esc(sp.sci)}</p>
             ${sp.aka.length ? `<p class="aka">${sp.aka.map(esc).join(" · ")}</p>` : ""}
             <p class="fc-tips"><b>Look for:</b> ${esc(sp.idTips)}</p>
+            ${usesCompact(sp)}
             <a class="more" href="#/species/${sp.id}" target="_blank" rel="noopener">Open in field guide ↗</a>
           </div>
         </div>
@@ -834,6 +914,7 @@ const QUIZ_MODES = {
   photo: { label: "Photo → name", desc: "See a photo, pick the right name." },
   reverse: { label: "Name → photo", desc: "See a name, pick the right photo." },
   clue: { label: "Description → name", desc: "Read field notes, pick the tree. Works offline." },
+  uses: { label: "Use → name", desc: "Which tree gives syrup, bow wood or a cough remedy? Works offline." },
 };
 
 function viewQuiz(params) {
@@ -878,14 +959,20 @@ function viewQuiz(params) {
   });
 }
 
-function distractors(sp, n = 3) {
+function distractors(sp, n = 3, { mode } = {}) {
   const same = shuffle(SPECIES.filter((s) => s !== sp && s.cat === sp.cat));
   const other = shuffle(SPECIES.filter((s) => s !== sp && s.cat !== sp.cat));
+  // Use clues (e.g. "leach the acorns", "tap for syrup") are shared within a
+  // group, so for that mode pick wrong answers from other groups, one per group.
+  if (mode === "uses") {
+    const seen = new Set();
+    return other.filter((s) => !seen.has(s.cat) && seen.add(s.cat)).slice(0, n);
+  }
   return [...same, ...other].slice(0, n);
 }
 
 function startQuiz(questions, mode) {
-  if (mode !== "clue") media.prefetch(questions, { photos: true });
+  if (mode === "photo" || mode === "reverse") media.prefetch(questions, { photos: true });
 
   let i = 0, score = 0, streak = 0, best = 0;
   const missed = [];
@@ -896,14 +983,16 @@ function startQuiz(questions, mode) {
     if (i >= questions.length) return renderEnd();
     const sp = questions[i];
     answered = false;
-    const options = shuffle([sp, ...distractors(sp)]);
+    const options = shuffle([sp, ...distractors(sp, 3, { mode })]);
 
     const prompt =
       mode === "photo"
         ? `<div class="photo quiz-photo loading"><span class="ph">${LEAF_SVG}</span></div><p class="q-text">What tree is this?</p>`
         : mode === "reverse"
           ? `<div class="q-name"><span class="eyebrow">Find the photo of</span><h2>${esc(sp.common)}</h2><p class="sci big">${esc(sp.sci)}</p></div>`
-          : `<div class="q-clue"><span class="eyebrow">${CATEGORIES[sp.cat].emoji} ${esc(CATEGORIES[sp.cat].label)} · ${sp.habitats.map((h) => esc(HABITATS[h])).join(", ")}</span><p>${esc(redact(sp.idTips, sp))}</p><p class="q-text">Which tree is described?</p></div>`;
+          : mode === "uses"
+            ? `<div class="q-clue">${useClue(sp)}<p class="q-text">Which tree is this?</p></div>`
+            : `<div class="q-clue"><span class="eyebrow">${CATEGORIES[sp.cat].emoji} ${esc(CATEGORIES[sp.cat].label)} · ${sp.habitats.map((h) => esc(HABITATS[h])).join(", ")}</span><p>${esc(redact(sp.idTips, sp))}</p><p class="q-text">Which tree is described?</p></div>`;
 
     const optHtml =
       mode === "reverse"
@@ -979,6 +1068,7 @@ function startQuiz(questions, mode) {
       fb.innerHTML = `
         <p class="verdict">${ok ? "Correct!" : `Not quite — it's the <b>${esc(sp.common)}</b>.`}</p>
         <p class="tip"><b>Look for:</b> ${esc(sp.idTips)}</p>
+        ${usesCompact(sp)}
         <button class="btn primary" id="next">${i + 1 < questions.length ? "Next question" : "See results"} <kbd>↵</kbd></button>
       `;
       app.querySelector(".scoreline").innerHTML = `<span>Score <b>${score}</b></span><span>Streak <b>${streak}</b>${streak >= 3 ? " 🔥" : ""}</span>`;
